@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock title %}</title>
+    {% comment %} adding bootstrap {% endcomment %}
+    <link rel="stylesheet" href="{% static "bootstrap/bootstrap.min.css" %}">
+    {% comment %} adding font awesome {% endcomment %}
+    <link rel="stylesheet" href="{% static "fa4/css/font-awesome.min.css" %}">
+    {% comment %} adding animation {% endcomment %}
+    <link rel="stylesheet" href="{% static "animate.min.css" %}">
+    
+    {% block css_files %}{% endblock css_files %}
+</head>
+<body>
+    {% include "includes/header.html" %}
+    {% if messages %}
+            {% for message in messages %}
+                <div class = "container">
+                    <div class = "alert alert-{{message.tags}}">
+                        {{message}}
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% block page_content %}{% endblock page_content %}
+    {% block page_scripts %}{% endblock page_scripts %}
+    <script src= "{% static "bootstrap/bootstrap.bundle.min.js" %}"></script>
+</body>
+</html>

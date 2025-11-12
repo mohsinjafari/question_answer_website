@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} {{tag}}
+{% endblock title %}
+
+{% block page_content %}
+    {% comment %} question List {% endcomment %}
+    <div class = "container py-5">
+        {% for q in questions %}
+            <div class = "card mb-3 shadow-sm ">
+                <div class = "card-body">
+                    <h4 class = "card-title"><a href="{% url "ques_detail" q.id %}">{{q.title}}</a></h4>
+                    <p class = "card-text">{{q.detail}}</p>
+
+                    <p>
+                        <a href="" class = "mr-3">{{q.author.username}}</a>
+                        <a href="" class = "mr-3 mx-3">{{q.answers.count}} answers</a>
+                        <a href="" class = "mr-3">{{q.total_comment}} comments</a>
+                    </p>
+                </div>
+                <div class = "card-footer">
+                    <small>{{q.created_at|date:'Y/m/d'}}</small>
+                </div>
+            </div>
+        {% endfor %}
+
+        {% if question_count > 2 %}
+            <nav class = "page navigation example">
+                <ul class = "pagination">
+                    {% if questions.has_previous %}
+                        <li class = "page-item"><a href="?page={{questions.previous_page_number}}" class = "page-link">previous</a></li>
+                    {% endif %}
+
+                    {% for i in questions.paginator.page_range %}
+                        {% if questions.number == i %}
+                            <li class = "page-item active"><a href="?page={{i}}" class = "page-link">{{i}}</a></li>
+                        {% else %}
+                            <li class = "page-item"><a href="?page={{i}}" class = "page-link">{{i}}</a></li>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if questions.has_next %}
+                        <li class = "page-item"><a href="?page={{questions.next_page_number}}" class = "page-link">next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% elif question_count == 0 %}
+            <b>No items found</b>
+        {% endif %}
+        
+
+    </div>
+
+    
+    
+{% endblock page_content %}
